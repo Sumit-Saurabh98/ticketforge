@@ -801,8 +801,8 @@ WAITING_ROOM_ADMIT_PER_SEC=200
 RATE_LIMIT_LOGIN_PER_MIN=10   RATE_LIMIT_API_PER_MIN=300
 QUEUE_GROUPS=notifications,tickets,booking,payments,realtime,scheduled,media
 RAZORPAY_KEY_ID=…         RAZORPAY_KEY_SECRET=…    RAZORPAY_WEBHOOK_SECRET=…
-S3_REGION=…               S3_BUCKET=ticketforge    S3_ENDPOINT=   # empty → AWS; http://localhost:9000 → MinIO
-S3_ACCESS_KEY_ID=…        S3_SECRET_ACCESS_KEY=…   S3_FORCE_PATH_STYLE=false      # true for MinIO
+S3_REGION=…               S3_BUCKET=ticketforge    S3_ENDPOINT=   # empty → AWS; http://localhost:9000 → RustFS
+S3_ACCESS_KEY_ID=…        S3_SECRET_ACCESS_KEY=…   S3_FORCE_PATH_STYLE=false      # true for RustFS
 LLM_API_KEY=…             LLM_MODEL=…              AI_DAILY_TOKEN_BUDGET=50000
 OTEL_EXPORTER_OTLP_ENDPOINT=…
 ```

@@ -19,7 +19,7 @@ flowchart LR
   TF -->|send| EM[Email provider<br/>SMTP / Mailpit locally]
   TF -->|tool calling, embeddings| LLM[LLM API]
   TF -->|OAuth 2.0| G[Google]
-  TF -->|objects| S3[AWS S3<br/>MinIO locally]
+  TF -->|objects| S3[AWS S3<br/>RustFS locally]
 ```
 
 ---
@@ -60,7 +60,7 @@ flowchart TB
   subgraph Data
     PGDB[(PostgreSQL<br/>source of truth)]
     RD[(Redis<br/>cache, holds, locks,<br/>queues, pub/sub, rate limits)]
-    OBJ[(S3 / MinIO)]
+    OBJ[(S3 / RustFS)]
   end
   CDN --> LB --> API1 & API2
   LB --> WS
@@ -82,7 +82,7 @@ flowchart TB
 | **Scheduler** | Cron-like repeatable jobs (reminders, sweeper, reconciliation) | Runs once via BullMQ/locks |
 | **PostgreSQL** | Source of truth: users, events, seats, orders, payments, outbox, audit | Vertical → replicas → partition → shard |
 | **Redis** | Cache, seat holds, rate limits, idempotency, queues, pub/sub, waiting room | Replica + Sentinel → Cluster |
-| **S3/MinIO** | Posters, ticket PDFs, CSV exports | Managed, effectively unlimited |
+| **S3/RustFS** | Posters, ticket PDFs, CSV exports | Managed, effectively unlimited |
 
 ---
 
@@ -117,7 +117,7 @@ Rules:
 | Cache | Redis | Low latency |
 | Rate limits, idempotency (short-term) | Redis | Atomic counters, TTL |
 | Queues | Redis (BullMQ) | Retries, delays, DLQ |
-| Files | S3/MinIO | Cheap, CDN-friendly |
+| Files | S3/RustFS | Cheap, CDN-friendly |
 | Logs / metrics / traces | Loki/stdout, Prometheus, Tempo/Jaeger | Observability |
 
 **Rule:** Redis can lose data without breaking correctness. Everything that matters is in Postgres;
@@ -253,7 +253,7 @@ Managed (free plans)
     ├── Upstash Redis   — rediss:// via ioredis (cache, holds, rate limits, pub/sub, BullMQ)
     └── AWS S3          — posters, ticket PDFs (private bucket, presigned URLs)
 
-Local dev / CI: docker compose with postgres, redis, minio, mailpit (same code, different env)
+Local dev / CI: docker compose with postgres, redis, rustfs (S3), mailpit (same code, different env)
 ```
 
 ### Stage 2 — design target (1M DAU + flash sales)

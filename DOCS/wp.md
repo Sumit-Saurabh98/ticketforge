@@ -32,7 +32,7 @@ Frontend rule: build only the minimal UI needed to demo that week's backend flow
 | Day | Task |
 |---|---|
 | Mon | Monorepo (pnpm workspaces): `apps/api`, `apps/worker`, `packages/db`, `packages/shared`. TS strict, ESLint, Prettier |
-| Tue | `infra/docker-compose.dev.yml` for **local dev/CI only**: Postgres, Redis, MinIO, Mailpit. Create the Neon project, Upstash DB and S3 bucket; put their URLs in `.env.production` (never committed) |
+| Tue | `infra/docker-compose.dev.yml` for **local dev/CI only**: Postgres, Redis, RustFS, Mailpit. Create the Neon project, Upstash DB and S3 bucket; put their URLs in `.env.production` (never committed) |
 | Wed | Fastify app: env config validated with Zod (fail fast on bad config), Pino logger with `requestId` |
 | Thu | Standard error format + global error handler + `AppError` classes; `/health/live`, `/health/ready` |
 | Fri | Migration tool (node-pg-migrate or Kysely migrations); first migration (`users`) |
@@ -109,7 +109,7 @@ Frontend rule: build only the minimal UI needed to demo that week's backend flow
 | Tue | List-cache with a version counter bumped on publish/update; TTL jitter |
 | Wed | **Single-flight** lock to stop cache stampedes; metric for cache hit ratio |
 | Thu | `ETag` / `If-None-Match` on public endpoints; `Cache-Control` headers (CDN-ready) |
-| Fri | Poster upload: presigned PUT to MinIO, size/type limits |
+| Fri | Poster upload: presigned PUT to S3 (RustFS locally), size/type limits |
 | Weekend | `image.resize` worker job (sharp): 3 sizes, re-encode. Load-test cached vs uncached endpoints with k6 |
 
 **Done when:** cache hit ratio ≥ 90% under the k6 browse test, and the stampede test shows a single DB query per key expiry.

@@ -79,7 +79,7 @@ Every concept below must be implemented in code, tested, and documented.
 | Cache / locks / rate limit | Redis — **Upstash** in prod over TCP/TLS (`rediss://`) with `ioredis`; Docker Redis locally | Atomic ops, Lua, TTLs, pub/sub |
 | Queue | BullMQ (on Redis, separate `REDIS_QUEUE_URL`) | Retries, delays, DLQ, repeatable jobs |
 | Real-time | `ws` + Redis pub/sub | Fan-out across gateway instances |
-| Object storage | **AWS S3** in prod; MinIO (S3-compatible) locally | Presigned uploads |
+| Object storage | **AWS S3** in prod; RustFS (S3-compatible) locally (MinIO stopped publishing free Docker images in 2025) | Presigned uploads |
 | Email | Mailpit locally; an SMTP provider's free tier in prod | Verification, tickets |
 | Payments | Razorpay **test mode** | Real webhook flow, no real money |
 | AI | OpenAI API (tool calling + embeddings) | Assistant and NL search |
