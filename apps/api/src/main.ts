@@ -1,4 +1,12 @@
-import { APP_NAME, type UserRole } from '@tf/shared';
+import { loadConfig } from './config.js';
+import { buildApp } from './app.js';
 
-const role: UserRole = 'attendee';
-console.log(`${APP_NAME} API booting as ${role}`);
+const config = loadConfig();
+const app = buildApp(config);
+
+try {
+  await app.listen({ host: config.HOST, port: config.PORT });
+} catch (err) {
+  app.log.fatal({ err }, 'failed to start');
+  process.exit(1);
+}
