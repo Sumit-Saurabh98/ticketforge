@@ -6,6 +6,7 @@ const ConfigSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   LOG_LEVEL: z.enum(['fatal', 'trace', 'debug', 'info', 'warn', 'error']).default('info'),
   DATABASE_URL: z.url(),
+  DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
   REDIS_URL: z.url(),
 });
 
