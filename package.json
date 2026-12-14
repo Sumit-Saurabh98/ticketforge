@@ -14,7 +14,9 @@
     "format:check": "prettier --check .",
     "infra:up": "docker compose -f infra/docker-compose.dev.yml up -d --wait",
     "infra:down": "docker compose -f infra/docker-compose.dev.yml down",
-    "infra:reset": "docker compose -f infra/docker-compose.dev.yml down -v"
+    "infra:reset": "docker compose -f infra/docker-compose.dev.yml down -v",
+    "db:migrate": "pnpm --filter @tf/db migrate latest",
+    "db:rollback": "pnpm --filter @tf/db migrate down"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
