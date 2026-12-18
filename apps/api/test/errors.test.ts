@@ -48,7 +48,7 @@ describe('error format', () => {
     const res = await app.inject({ method: 'GET', url: '/v1/hello?name=admin' });
 
     expect(res.statusCode).toBe(403);
-    expect(res.json<ErrorResponse>().error.code).toBe('NOPE');
+    expect(res.json<ErrorResponse>().error.code).toBe('FORBIDDEN');
   });
 
   it('returns 404 NOT_FOUND for unknown routes', async () => {
