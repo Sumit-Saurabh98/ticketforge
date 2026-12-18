@@ -9,6 +9,7 @@
   "scripts": {
     "dev:api": "pnpm --filter @tf/api dev",
     "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
