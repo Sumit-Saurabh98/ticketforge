@@ -8,9 +8,11 @@ import { loggerOptions } from './logger.js';
 import { errors } from './lib/errors.js';
 import { registerErrorHandler } from './plugins/error-handler.js';
 import { healthRoutes } from './modules/health/routes.js';
+import { createKysely } from './lib/db.js';
+import { authRoutes } from './modules/auth/routes.js';
 
 export type AppDeps = {
-  db: pg.Pool;
+  pool: pg.Pool;
   redis: Redis;
 };
 
@@ -40,7 +42,7 @@ export function buildApp(config: Config, deps: AppDeps) {
   deps.redis.on('error', (err) => {
     app.log.warn({ err }, 'redis connection error');
   });
-  deps.db.on('error', (err) => {
+  deps.pool.on('error', (err) => {
     app.log.error({ err }, 'idle postgres client error');
   });
 
@@ -50,11 +52,14 @@ export function buildApp(config: Config, deps: AppDeps) {
   });
 
   app.addHook('onClose', async () => {
-    await Promise.allSettled([deps.db.end(), deps.redis.quit()]);
+    await Promise.allSettled([deps.pool.end(), deps.redis.quit()]);
   });
+
+  const db = createKysely(deps.pool);
 
   registerErrorHandler(app);
   healthRoutes(app, deps);
+  authRoutes(app, { db });
 
   app.get('/v1/hello', (request) => {
     const { name } = HelloQuery.parse(request.query);

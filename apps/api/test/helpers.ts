@@ -16,8 +16,8 @@ export function testConfig(overrides: Record<string, string> = {}) {
 
 export function buildTestApp(overrides: Record<string, string> = {}) {
   const config = testConfig(overrides);
-  const db = createDbPool(config);
+  const pool = createDbPool(config);
   const redis = createRedis(config);
-  const app = buildApp(config, { db, redis });
-  return { app, db, redis };
+  const app = buildApp(config, { pool, redis });
+  return { app, pool, redis };
 }
