@@ -6,9 +6,9 @@ import { createRedis } from './lib/redis.js';
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 const config = loadConfig();
-const db = createDbPool(config);
+const pool = createDbPool(config);
 const redis = createRedis(config);
-const app = buildApp(config, { db, redis });
+const app = buildApp(config, { pool, redis });
 
 let shuttingDown = false;
 

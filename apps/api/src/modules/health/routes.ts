@@ -22,7 +22,7 @@ export function healthRoutes(app: FastifyInstance, deps: AppDeps): void {
 
   app.get('/health/ready', async (_request, reply) => {
     const [postgres, redis] = await Promise.all([
-      runCheck(() => deps.db.query('SELECT 1')),
+      runCheck(() => deps.pool.query('SELECT 1')),
       runCheck(() => deps.redis.ping()),
     ]);
     const ready = postgres.status === 'up' && redis.status === 'up';
