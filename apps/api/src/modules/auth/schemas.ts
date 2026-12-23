@@ -12,3 +12,7 @@ export const SignupBody = z.object({
 });
 
 export type SignupInput = z.infer<typeof SignupBody>;
+
+export const VerifyEmailBody = z.object({
+  token: z.string().min(1).max(100),
+});

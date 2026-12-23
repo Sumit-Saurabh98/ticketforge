@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev:api": "pnpm --filter @tf/api dev",
+    "dev:worker": "pnpm --filter @tf/worker dev",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "lint": "eslint",

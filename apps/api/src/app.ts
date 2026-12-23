@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import Fastify, { LogController } from 'fastify';
 import type pg from 'pg';
 import type { Redis } from 'ioredis';
+import type { Queues } from './lib/queues.js';
 import { z } from 'zod';
 import type { Config } from './config.js';
 import { loggerOptions } from './logger.js';
@@ -14,6 +15,7 @@ import { authRoutes } from './modules/auth/routes.js';
 export type AppDeps = {
   pool: pg.Pool;
   redis: Redis;
+  queues: Queues;
 };
 
 const REQUEST_ID_HEADER = 'x-request-id';
@@ -46,20 +48,28 @@ export function buildApp(config: Config, deps: AppDeps) {
     app.log.error({ err }, 'idle postgres client error');
   });
 
+  deps.queues.notifications.on('error', (err) => {
+    app.log.warn({ err }, 'queue redis connection error');
+  });
+
   app.addHook('onRequest', (request, reply, done) => {
     void reply.header(REQUEST_ID_HEADER, request.id);
     done();
   });
 
   app.addHook('onClose', async () => {
-    await Promise.allSettled([deps.pool.end(), deps.redis.quit()]);
+    await Promise.allSettled([
+      deps.queues.notifications.close(),
+      deps.pool.end(),
+      deps.redis.quit(),
+    ]);
   });
 
   const db = createKysely(deps.pool);
 
   registerErrorHandler(app);
   healthRoutes(app, deps);
-  authRoutes(app, { db });
+  authRoutes(app, { db, queues: deps.queues, webUrl: config.WEB_URL, log: app.log });
 
   app.get('/v1/hello', (request) => {
     const { name } = HelloQuery.parse(request.query);

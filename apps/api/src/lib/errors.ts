@@ -30,6 +30,7 @@ export class AppError extends Error {
 
 export const errors = {
   notFound: (what = 'Resource') => new AppError(404, 'NOT_FOUND', `${what} not found`),
+  badRequest: (message: string) => new AppError(400, 'BAD_REQUEST', message),
   forbidden: (message = 'You do not have access to this resource') =>
     new AppError(403, 'FORBIDDEN', message),
   unauthenticated: (message = 'Authentication required') =>
