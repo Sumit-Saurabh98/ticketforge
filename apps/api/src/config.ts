@@ -8,6 +8,8 @@ const ConfigSchema = z.object({
   DATABASE_URL: z.url(),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
   REDIS_URL: z.url(),
+  REDIS_QUEUE_URL: z.url(),
+  WEB_URL: z.url().default('http://localhost:5173'),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;

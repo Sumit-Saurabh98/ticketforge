@@ -76,4 +76,19 @@ describe('POST /v1/auth/signup', () => {
     expect(body.error.code).toBe('VALIDATION_ERROR');
     expect(body.error.details?.fields?.[field]).toBeDefined();
   });
+
+  describe('POST /v1/auth/signup when the queue is down', () => {
+    it('still creates the user (the email can be re-sent later)', async () => {
+      const { app } = buildTestApp({ REDIS_QUEUE_URL: 'redis://127.0.0.1:1' });
+
+      const res = await app.inject({
+        method: 'POST',
+        url: '/v1/auth/signup',
+        payload: { email: 'queue-down@example.com', password: 'correct-horse-42', name: 'Q' },
+      });
+
+      expect(res.statusCode).toBe(201);
+      await app.close();
+    });
+  });
 });

@@ -2,13 +2,15 @@ import { loadConfig } from './config.js';
 import { buildApp } from './app.js';
 import { createDbPool } from './lib/db.js';
 import { createRedis } from './lib/redis.js';
+import { createQueues } from './lib/queues.js';
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 const config = loadConfig();
 const pool = createDbPool(config);
 const redis = createRedis(config);
-const app = buildApp(config, { pool, redis });
+const queues = createQueues(config);
+const app = buildApp(config, { pool, redis, queues });
 
 let shuttingDown = false;
 
